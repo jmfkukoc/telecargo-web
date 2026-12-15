@@ -313,12 +313,12 @@ function set(tb){
  [['#qo',c.o],['#qd',c.d],['#po',c.d],['#pd',c.o]].forEach(([s,v])=>fillC(s,c,v));
  text();
 }
-let si=0;const NPH=4;
-function slide(i,now){si=(i+NPH)%NPH;const on=document.querySelector('.art img.on'),off=on.id==='hA'?$('#hB'):$('#hA');const src='hero-'+tab+'-'+(si+1)+'.jpg';
+let si=0;const NPH=5;const srcOf=k=>k<4?'hero-'+tab+'-'+(k+1)+'.jpg':'hero-car.jpg';
+function slide(i,now){si=(i+NPH)%NPH;const on=document.querySelector('.art img.on'),off=on.id==='hA'?$('#hB'):$('#hA');const src=srcOf(si);
  const go=()=>{off.classList.add('on');on.classList.remove('on')};
  if(now){on.src=src;}else{off.onload=go;off.src=src;if(off.complete&&off.naturalWidth)go()}
  $('#dots').innerHTML=Array.from({length:NPH},(_,k)=>`<button type="button" aria-label="${k+1}" aria-current="${k===si}" data-k="${k}"></button>`).join('');
- const nx=new Image();nx.src='hero-'+tab+'-'+((si+1)%NPH+1)+'.jpg';
+ const nx=new Image();nx.src=srcOf((si+1)%NPH);
  clearInterval(slide.h);slide.h=setInterval(()=>slide(si+1),60000)}
 $('#dots').onclick=e=>{const b=e.target.closest('[data-k]');if(b)slide(+b.dataset.k)};
 const toast=m=>{const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)};
