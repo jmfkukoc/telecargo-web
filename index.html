@@ -36,7 +36,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .lang{display:flex;align-items:center;gap:6px;color:var(--head)}
 select,input{font:16px Inter,"Noto Sans Arabic",sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
 select:hover,input:hover{border-color:var(--ice)}
-header select{width:auto;border-radius:999px;background:var(--soft)}
+header select{width:auto;}.cc2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}header select{width:auto;border-radius:999px;background:var(--soft)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
 #fb{display:none;background:#fff1e6;color:#8a3a00;padding:8px max(5vw,16px);font-size:14px}
 
@@ -146,8 +146,8 @@ footer b{color:#fff}
   </div>
   <form class="quote" id="quote">
     <h3 class="full" data-i="q_title"></h3>
-    <label><span data-i="q_from"></span><select id="qo"></select></label>
-    <label><span data-i="q_to"></span><select id="qd"></select></label>
+    <label><span data-i="q_from"></span><span class="cc2"><select id="qo_c" class="ccsel"></select><select id="qo"></select></span></label>
+    <label><span data-i="q_to"></span><span class="cc2"><select id="qd_c" class="ccsel"></select><select id="qd"></select></span></label>
     <label><span data-i="q_date"></span><input id="qf" type="date"></label>
     <label><span data-i="q_trailer"></span><select id="qr" data-tr></select></label>
     <label><span data-i="q_weight"></span><input id="qp" type="number" min="1" max="26" value="22"></label>
@@ -194,8 +194,8 @@ footer b{color:#fff}
       <h3 class="full" data-i="p_title"></h3>
       <label><span data-i="p_type"></span><select id="pt"><option value="cam" data-i="t_truck"></option><option value="ret" data-i="t_ret"></option></select></label>
       <label><span data-i="q_trailer"></span><select id="pr" data-tr></select></label>
-      <label><span data-i="p_from"></span><select id="po"></select></label>
-      <label><span data-i="p_to"></span><select id="pd"></select></label>
+      <label><span data-i="p_from"></span><span class="cc2"><select id="po_c" class="ccsel"></select><select id="po"></select></span></label>
+      <label><span data-i="p_to"></span><span class="cc2"><select id="pd_c" class="ccsel"></select><select id="pd"></select></span></label>
       <label><span data-i="p_free"></span><input id="pf" type="date" required></label>
       <label><span data-i="p_price"></span><input id="pp" type="number" min="0"></label>
       <button class="btn alt full" type="submit" data-i="p_btn"></button>
@@ -245,12 +245,12 @@ const C={
 };
 /* type, from, to, trailer, tonnes, goods, date, price, old price */
 const L={
- ma:[['carga','Agadir','Perpignan',1,22,'g0','2026-12-18',2950],['ret','Perpignan','Tanger',0,null,null,'2026-12-20',1150,1900],['cam','Valencia','Casablanca',2,null,null,'2026-12-19',0],['urg','Kenitra','Barcelona',0,18,'g1','2026-12-16',2600],['carga','Murcia','Tanger',0,20,'g2','2026-12-22',1700],['ret','Lyon','Casablanca',1,null,null,'2026-12-21',1650,2700]],
- eu:[['carga','Bursa','Köln',0,21,'g3','2026-12-19',3400],['ret','München','İstanbul',0,null,null,'2026-12-20',1500,2600],['cam','Milano','İzmir',1,null,null,'2026-12-18',0],['urg','İstanbul','Warszawa',2,15,'g4','2026-12-16',3100],['carga','Barcelona','Ankara',3,19,'g5','2026-12-23',4200]],
- si:[['carga','Vittoria','München',1,21,'g0','2026-12-18',3100],['ret','Verona','Palermo',1,null,null,'2026-12-19',1300,2100],['urg','Catania','Bologna',1,18,'g0','2026-12-16',1950],['cam','Napoli','Catania',0,null,null,'2026-12-20',0],['carga','Palermo','Milano',0,20,'g2','2026-12-22',2200],['ret','Paris','Catania',0,null,null,'2026-12-23',1700,2800]],
- bt:[['carga','Kaunas','Berlin',0,22,'g4','2026-12-18',1650],['ret','Rotterdam','Vilnius',0,null,null,'2026-12-19',1100,1800],['cam','Klaipėda','Kiel',1,null,null,'2026-12-17',0],['urg','Riga','Hamburg',0,16,'g2','2026-12-16',1900],['carga','Tallinn','Warszawa',2,20,'g3','2026-12-21',1250],['ret','Karlshamn','Vilnius',0,null,null,'2026-12-22',900,1500]],
- in:[['carga','Barcelona','Rotterdam',1,21,'g0','2026-12-18',1900],['ret','München','Madrid',0,null,null,'2026-12-19',1250,2100],['urg','Lyon','Praha',0,14,'g1','2026-12-16',1500],['cam','Milano','Paris',2,null,null,'2026-12-18',0],['carga','Warszawa','Bruxelles',0,22,'g4','2026-12-20',1500],['ret','Wien','Barcelona',1,null,null,'2026-12-21',1300,2200]],
- uk:[['carga','Valencia','Birmingham',1,21,'g0','2026-12-18',3200],['ret','Manchester','Madrid',0,null,null,'2026-12-19',1600,2700],['urg','Milano','London',0,15,'g1','2026-12-16',2900],['cam','Calais','Leeds',0,null,null,'2026-12-17',0],['carga','Warszawa','Bristol',2,20,'g3','2026-12-21',2600],['ret','Southampton','Barcelona',1,null,null,'2026-12-22',1500,2500]]
+ ma:[['carga','Agadir','Perpignan',1,22,'g0','2026-12-18',2950],['ret','Perpignan','Tanger',0,null,null,'2026-12-20',1150,1900],['cam','Valencia','Casablanca',2,null,null,'2026-12-19',0],['urg','Kenitra','Barcelona',0,18,'g1','2026-12-16',2600],['carga','Murcia','Tanger',0,20,'g2','2026-12-22',1700],['ret','Lyon','Casablanca',1,null,null,'2026-12-21',1650,2700],['carga','Kenitra','Valencia',4,14,'g6','2026-12-19',2300],['ret','Madrid','Casablanca',4,null,null,'2026-12-21',1250,2000]],
+ eu:[['carga','Bursa','Köln',0,21,'g3','2026-12-19',3400],['ret','München','İstanbul',0,null,null,'2026-12-20',1500,2600],['cam','Milano','İzmir',1,null,null,'2026-12-18',0],['urg','İstanbul','Warszawa',2,15,'g4','2026-12-16',3100],['carga','Barcelona','Ankara',3,19,'g5','2026-12-23',4200],['carga','Bursa','München',4,14,'g6','2026-12-18',3300],['ret','Köln','İstanbul',4,null,null,'2026-12-22',1700,2800]],
+ si:[['carga','Vittoria','München',1,21,'g0','2026-12-18',3100],['ret','Verona','Palermo',1,null,null,'2026-12-19',1300,2100],['urg','Catania','Bologna',1,18,'g0','2026-12-16',1950],['cam','Napoli','Catania',0,null,null,'2026-12-20',0],['carga','Palermo','Milano',0,20,'g2','2026-12-22',2200],['ret','Paris','Catania',0,null,null,'2026-12-23',1700,2800],['carga','Torino','Palermo',4,13,'g6','2026-12-19',2100],['ret','Catania','Napoli',4,null,null,'2026-12-20',650,1100]],
+ bt:[['carga','Kaunas','Berlin',0,22,'g4','2026-12-18',1650],['ret','Rotterdam','Vilnius',0,null,null,'2026-12-19',1100,1800],['cam','Klaipėda','Kiel',1,null,null,'2026-12-17',0],['urg','Riga','Hamburg',0,16,'g2','2026-12-16',1900],['carga','Tallinn','Warszawa',2,20,'g3','2026-12-21',1250],['ret','Karlshamn','Vilnius',0,null,null,'2026-12-22',900,1500],['carga','Hamburg','Kaunas',4,14,'g7','2026-12-18',1500],['cam','Vilnius','Berlin',4,null,null,'2026-12-17',0]],
+ in:[['carga','Barcelona','Rotterdam',1,21,'g0','2026-12-18',1900],['ret','München','Madrid',0,null,null,'2026-12-19',1250,2100],['urg','Lyon','Praha',0,14,'g1','2026-12-16',1500],['cam','Milano','Paris',2,null,null,'2026-12-18',0],['carga','Warszawa','Bruxelles',0,22,'g4','2026-12-20',1500],['ret','Wien','Barcelona',1,null,null,'2026-12-21',1300,2200],['carga','Köln','Valencia',4,14,'g6','2026-12-18',2200],['ret','Praha','Barcelona',4,null,null,'2026-12-21',1250,2000]],
+ uk:[['carga','Valencia','Birmingham',1,21,'g0','2026-12-18',3200],['ret','Manchester','Madrid',0,null,null,'2026-12-19',1600,2700],['urg','Milano','London',0,15,'g1','2026-12-16',2900],['cam','Calais','Leeds',0,null,null,'2026-12-17',0],['carga','Warszawa','Bristol',2,20,'g3','2026-12-21',2600],['ret','Southampton','Barcelona',1,null,null,'2026-12-22',1500,2500],['carga','Valencia','Southampton',4,14,'g6','2026-12-19',2900],['ret','Birmingham','Rotterdam',4,null,null,'2026-12-20',900,1500]]
 };
 const TABS=['ma','eu','si','bt','in','uk'];
 const TG={carga:['t_load','tag'],ret:['t_ret','tag ret'],cam:['t_truck','tag cam'],urg:['t_urg','tag urg']};
@@ -266,7 +266,7 @@ const num=n=>Number(n).toLocaleString(loc());
 const day=iso=>/^\d{4}-\d{2}-\d{2}$/.test(iso)?new Date(iso+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short'}):iso;
 const arrow=()=>lang==='ar'?' ← ':' → ';
 const km=(a,b)=>{const r=Math.PI/180,[x1,y1]=a,[x2,y2]=b;const d=Math.acos(Math.min(1,Math.sin(x1*r)*Math.sin(x2*r)+Math.cos(x1*r)*Math.cos(x2*r)*Math.cos((y2-y1)*r)))*6371;return Math.round(d*1.25)};
-const mult=[1,1.15,1.05,1.2];
+const mult=[1,1.15,1.05,1.2,1.1];
 function price(){
  const c=C[tab],o=$('#qo').value,d=$('#qd').value;
  if(o===d){$('#out').textContent=t('q_same');return}
@@ -289,7 +289,7 @@ function text(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
  document.querySelectorAll('[data-tr]').forEach(s=>{const v=s.selectedIndex;s.innerHTML=mult.map((m,i)=>`<option value="${m}">${esc(t('tr'+i))}</option>`).join('');s.selectedIndex=v<0?0:v});
- ['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);if(!e||!e.options.length)return;const v=e.value;e.innerHTML=opts(c);e.value=v});
+ ['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);if(!e||!e.options.length)return;fillC(q,c,e.value)});
  $('#lang').setAttribute('aria-label',t('lang'));
  $('#pp').placeholder=t('p_opt');
  $('#h1').textContent=t('h1_'+tab);$('#lead').textContent=t('lead_'+tab);
@@ -297,6 +297,10 @@ function text(){
  $('#stats').innerHTML=c.stats.map(([a,k])=>`<div><b>${esc(typeof a==='number'?num(a):a)}</b>${esc(t(k))}</div>`).join('');
  price();board();
 }
+function cname(k){if(k==='SIC')return t('tab_si');try{return new Intl.DisplayNames([lang],{type:'region'}).of(k)}catch(e){return k}}
+function fillC(id,c,val){const e=$(id),ce=$(id+'_c');if(!c.cities[val])val=Object.keys(c.cities)[0];const cc=c.cities[val][2];const ks=[];for(const v of Object.values(c.cities))if(!ks.includes(v[2]))ks.push(v[2]);
+ ce.innerHTML=ks.map(k=>`<option value="${k}">${esc(cname(k))}</option>`).join('');ce.value=cc;
+ e.innerHTML=Object.keys(c.cities).filter(n=>c.cities[n][2]===cc).sort((a,b)=>a.localeCompare(b,lang)).map(x=>`<option>${esc(x)}</option>`).join('');e.value=val}
 function opts(c){const g={},o=[];for(const [n,v] of Object.entries(c.cities)){const k=v[2]||'';if(!g[k]){g[k]=[];o.push(k)}g[k].push(n)}
  let dn=null;try{dn=new Intl.DisplayNames([lang==='ar'?'ar':lang],{type:'region'})}catch(e){}
  const lab=k=>k==='SIC'?t('tab_si'):(dn?dn.of(k):k);
@@ -306,7 +310,7 @@ function set(tb){
  const c=C[tb],names=Object.keys(c.cities);
  TABS.forEach(k=>$('#t-'+k).setAttribute('aria-selected',tb===k));
  $('#eyeb').dataset.i='tab_'+tb;slide(0,true);$('#lbA').textContent=c.a;$('#lbB').textContent=c.b;
- [['#qo',c.o],['#qd',c.d],['#po',c.d],['#pd',c.o]].forEach(([s,v])=>{const e=$(s);e.innerHTML=opts(c);e.value=v});
+ [['#qo',c.o],['#qd',c.d],['#po',c.d],['#pd',c.o]].forEach(([s,v])=>fillC(s,c,v));
  text();
 }
 let si=0;const NPH=4;
@@ -322,6 +326,7 @@ $('#lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>
 $('#lang').value=lang;
 $('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('cor-lang',lang)}catch(x){}text()};
 TABS.forEach(k=>$('#t-'+k).onclick=()=>set(k));
+['#qo','#qd','#po','#pd'].forEach(q=>{$(q+'_c').onchange=e=>{const c=C[tab],k=e.target.value;const first=Object.keys(c.cities).filter(n=>c.cities[n][2]===k).sort((a,b)=>a.localeCompare(b,lang))[0];fillC(q,c,first);if(q[1]==='q')price()};if(q[1]==='q')$(q).onchange=()=>price()});
 $('#quote').onsubmit=e=>{e.preventDefault();price()};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;board()}};
 $('#grid').onclick=e=>{if(e.target.closest('[data-ok]'))toast(t('toast_ok'))};
