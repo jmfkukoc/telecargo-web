@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telecargo bolsa de cargas</title>
+<meta name="claude:search" content="Prototipo multilingüe de web de intermediación de transporte por camión entre España y Marruecos y entre la UE y Turquía. Diseño moderno azul marino, blanco y naranja. Pestañas arriba para cada corredor, selector con 26 idiomas, calculadora de precio orientativo, tablón de cargas, camiones disponibles y retornos en vacío, y formulario para publicar. Marca Telecargo. Ilustraciones de camión Telecargo embarcando en ferry en el Estrecho, en el puente del Bósforo y en carretera. Tercera pestaña Sicilia: Messina y Ro-Ro a Palermo y Catania. Parecido a una bolsa de cargas o load board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#003087;--navy2:#001f5c;--org:#ff6b00;--org2:#e85d00;--ice:#c8d8f0;
+--bg:light-dark(#ffffff,#07142e);--ink:light-dark(#1a1a1a,#eef3fb);--soft:light-dark(#f3f6fb,#0c1d40);
+--line:light-dark(#dde5f1,#1d3363);--mute:light-dark(#6b7280,#a7b4cc);--head:light-dark(#003087,#ffffff);--card:light-dark(#ffffff,#0e2149)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Noto Sans Arabic",Inter,sans-serif;line-height:1.08;margin:0 0 .45em;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;color:var(--head)}
+h3{font-size:19px;font-weight:700}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px Inter,"Noto Sans Arabic",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--org);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--org)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:light-dark(#ffffffe6,#07142ee6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.logo{font:800 24px "Plus Jakarta Sans",sans-serif;display:flex;gap:10px;align-items:center;margin-inline-end:auto;color:var(--head);letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--org)}
+.tabs{display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none;background:var(--soft);padding:4px;border-radius:999px;border:1px solid var(--line)}
+.tabs button{white-space:nowrap;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 15px Inter,"Noto Sans Arabic",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;box-shadow:0 6px 16px #00308740}
+.lang{display:flex;align-items:center;gap:6px;color:var(--head)}
+select,input{font:16px Inter,"Noto Sans Arabic",sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
+select:hover,input:hover{border-color:var(--ice)}
+header select{width:auto;border-radius:999px;background:var(--soft)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+#fb{display:none;background:#fff1e6;color:#8a3a00;padding:8px max(5vw,16px);font-size:14px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(900px 500px at 85% -10%,#ff6b0033,transparent 60%),radial-gradient(700px 500px at 0% 110%,#2f6bff33,transparent 60%),linear-gradient(160deg,#003087,#001a4d);color:#fff;overflow:hidden;padding-bottom:clamp(90px,10vw,140px)}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .eyebrow{color:#ffb27a}.hero .eyebrow::before{background:#ffb27a}
+.hero p.lead{font-size:18px;max-width:58ch;color:#d6e2f7;margin:0 0 22px}
+.art{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px #00000055;border:1px solid #ffffff1f}
+.art{position:relative;aspect-ratio:16/9}.art img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.art img.on{opacity:1}
+.dots{position:absolute;right:16px;bottom:22px;display:flex;gap:6px}.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:50%;border:0;background:#ffffff80;cursor:pointer}.dots button[aria-current=true]{background:#ff6b00;width:22px;border-radius:5px}
+.pill{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#ffffffeb;color:#003087;font:700 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px #0003}
+.quote{background:var(--card);color:var(--ink);border-radius:24px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;box-shadow:0 30px 70px #00000059;border-top:4px solid var(--org)}
+.quote h3{color:var(--head);font-size:22px}
+.quote label,form.pub label{font-size:13px;font-weight:600;display:grid;gap:5px;color:var(--mute)}
+.full{grid-column:1/-1}
+.btn{min-height:50px;border:0;border-radius:12px;background:var(--org);color:#fff;font:700 16px Inter,"Noto Sans Arabic",sans-serif;padding:0 22px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;box-shadow:0 10px 22px #ff6b0040}
+.btn:hover{background:var(--org2);transform:translateY(-1px)}
+.btn.alt{background:var(--navy);box-shadow:0 10px 22px #00308733}
+.btn.alt:hover{background:var(--navy2)}
+.price{background:var(--soft);border-radius:14px;padding:16px;border:1px dashed var(--ice)}
+.price b{font:800 36px "Plus Jakarta Sans",sans-serif;color:var(--org);letter-spacing:-.02em}
+.small{font-size:13px;color:var(--mute)}
+
+/* stats */
+.stats{padding-top:0;margin-top:calc(-1 * clamp(60px,7vw,96px));position:relative;z-index:2}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stats .wrap>div{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:0 18px 40px #00308722;border:1px solid var(--line);color:var(--mute);font-size:15px}
+.stats b{font:800 clamp(30px,3.6vw,42px) "Plus Jakarta Sans",sans-serif;display:block;color:var(--head);letter-spacing:-.02em}
+.stats .wrap>div:last-child b{color:var(--org)}
+
+/* board */
+.board-top{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,"Noto Sans Arabic",sans-serif;cursor:pointer;transition:all .2s}
+.chips button:hover{border-color:var(--navy)}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:8px;background:var(--card);position:relative;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px #00308722;border-color:var(--ice)}
+.card:has(.urg){border-color:#ffb27a}
+.tag{justify-self:start;font:700 12px Inter,"Noto Sans Arabic",sans-serif;padding:4px 10px;border-radius:999px;background:#e6eefb;color:var(--navy);letter-spacing:.02em}
+.tag.ret{background:#fff1e6;color:#b84a00}.tag.urg{background:var(--org);color:#fff}.tag.cam{background:#e3f5ec;color:#11643f}
+.route{font:800 22px "Plus Jakarta Sans","Noto Sans Arabic",sans-serif;color:var(--head);letter-spacing:-.01em}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:14px}
+.card dt{color:var(--mute)}.card dd{margin:0}
+.card .p{font:800 24px "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em}
+.card s{color:var(--mute);font-weight:500;font-size:15px}
+
+/* steps */
+.steps{background:var(--soft)}
+.steps ol{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.steps li::before{content:"0" counter(s);display:block;font:800 34px "Plus Jakarta Sans",sans-serif;color:var(--org);margin-bottom:8px;letter-spacing:-.02em}
+.steps h3{color:var(--head)}
+
+/* carriers */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(24px,4vw,48px);align-items:start}
+.art2{border-radius:20px;overflow:hidden;margin:6px 0 18px;border:1px solid var(--line)}
+.art2 img{display:block;width:100%;height:auto}
+form.pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:1px solid var(--line);border-radius:24px;padding:24px;background:var(--card);box-shadow:0 18px 40px #0030871a}
+form.pub h3{color:var(--head);font-size:22px}
+ul.ticks{list-style:none;padding:0;display:grid;gap:10px}
+ul.ticks li{position:relative;padding-inline-start:34px}
+ul.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--org) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* footer */
+footer{background:#001a4d;color:#c8d8f0}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer b{color:#fff}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;display:none;z-index:9;box-shadow:0 10px 30px #0006}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.quote,form.pub{grid-template-columns:minmax(0,1fr)}.tabs button{padding:0 12px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+ .art img{animation:kb 18s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.06)}}
+ .card,.btn{will-change:transform}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#003087"/><rect x="11" y="16" width="31" height="10" rx="2" fill="#fff"/><path d="M42 12.5 L55 21 L42 29.5 Z" fill="#ff6b00"/><rect x="21.5" y="26" width="10" height="24" rx="2" fill="#fff"/><circle cx="46" cy="44" r="5" fill="#ff6b00"/></svg><span>tele<i>cargo</i></span></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-ma" aria-selected="true" data-i="tab_ma">España – Marruecos</button>
+      <button role="tab" id="t-eu" aria-selected="false" data-i="tab_eu">UE y Turquía</button>
+      <button role="tab" id="t-si" aria-selected="false" data-i="tab_si">Sicilia</button>
+      <button role="tab" id="t-bt" aria-selected="false" data-i="tab_bt">Báltico</button>
+      <button role="tab" id="t-in" aria-selected="false" data-i="tab_in">UE interna</button>
+      <button role="tab" id="t-uk" aria-selected="false" data-i="tab_uk">Reino Unido</button>
+    </div>
+    <label class="lang"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 10h17M10 1.5c3 3 3 14 0 17M10 1.5c-3 3-3 14 0 17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><select id="lang" aria-label="Idioma"></select></label>
+  </div>
+</header>
+<div id="fb"></div>
+
+<section class="band hero">
+  <div class="wrap">
+  <div>
+    <div class="eyebrow" data-i="tab_ma" id="eyeb">España – Marruecos</div>
+    <h1 id="h1"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="art">
+      <img id="hA" class="on" src="hero-ma-1.jpg" alt="" width="1456" height="819"><img id="hB" alt="" width="1456" height="819"><div class="dots" id="dots"></div>
+      <div class="pill" dir="ltr"><span id="lbA">Algeciras</span><svg width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><path d="M1 5h28" stroke="#ff6b00" stroke-width="2" stroke-dasharray="4 4"/><path d="M27 1l5 4-5 4" fill="none" stroke="#ff6b00" stroke-width="2"/></svg><span id="lbB">Tanger Med</span></div>
+    </div>
+  </div>
+  <form class="quote" id="quote">
+    <h3 class="full" data-i="q_title"></h3>
+    <label><span data-i="q_from"></span><select id="qo"></select></label>
+    <label><span data-i="q_to"></span><select id="qd"></select></label>
+    <label><span data-i="q_date"></span><input id="qf" type="date"></label>
+    <label><span data-i="q_trailer"></span><select id="qr" data-tr></select></label>
+    <label><span data-i="q_weight"></span><input id="qp" type="number" min="1" max="26" value="22"></label>
+    <label><span data-i="q_urg"></span><select id="qu"><option value="1" data-i="u0"></option><option value="1.12" data-i="u1"></option></select></label>
+    <button class="btn full" type="submit" data-i="q_btn"></button>
+    <div class="price full" id="out" aria-live="polite"></div>
+  </form>
+  </div>
+</section>
+
+<section class="stats band"><div class="wrap" id="stats"></div></section>
+
+<section class="band" id="tablon">
+  <div class="wrap">
+    <div class="board-top">
+      <div><h2 data-i="b_title"></h2><p class="small" style="margin:0" data-i="b_note"></p></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band steps">
+  <div class="wrap">
+    <h2 data-i="s_title"></h2>
+    <ol>
+      <li><h3 data-i="s1h"></h3><span data-i="s1"></span></li>
+      <li><h3 data-i="s2h"></h3><span data-i="s2"></span></li>
+      <li><h3 data-i="s3h"></h3><span data-i="s3"></span></li>
+      <li><h3 data-i="s4h"></h3><span data-i="s4"></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2 data-i="c_title"></h2>
+      <p data-i="c_lead"></p>
+      <div class="art2"><img src="carriers.jpg" alt="" width="1568" height="672" loading="lazy"></div>
+      <ul class="ticks"><li data-i="c1"></li><li data-i="c2"></li><li data-i="c3"></li><li data-i="c4"></li></ul>
+    </div>
+    <form class="pub" id="pub">
+      <h3 class="full" data-i="p_title"></h3>
+      <label><span data-i="p_type"></span><select id="pt"><option value="cam" data-i="t_truck"></option><option value="ret" data-i="t_ret"></option></select></label>
+      <label><span data-i="q_trailer"></span><select id="pr" data-tr></select></label>
+      <label><span data-i="p_from"></span><select id="po"></select></label>
+      <label><span data-i="p_to"></span><select id="pd"></select></label>
+      <label><span data-i="p_free"></span><input id="pf" type="date" required></label>
+      <label><span data-i="p_price"></span><input id="pp" type="number" min="0"></label>
+      <button class="btn alt full" type="submit" data-i="p_btn"></button>
+      <p class="small full" style="margin:0" data-i="p_note"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b style="font:800 24px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em">tele<span style="color:#ff6b00">cargo</span></b><p data-i="ft_desc"></p></div>
+    <div><b data-i="ft_corr"></b><p><span data-i="ft_c1"></span><br><span data-i="ft_c2"></span><br><span data-i="ft_c3"></span><br><span data-i="ft_c4"></span><br><span data-i="ft_c5"></span><br><span data-i="ft_c6"></span></p></div>
+    <div><b data-i="ft_proto"></b><p class="small" style="color:#a7b4cc" data-i="ft_proto_t"></p></div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script src="i18n.js"></script>
+<script>
+{
+const D=window.I18N,LANGS=window.LANGS;
+const C={
+ ma:{a:'Algeciras',b:'Tanger Med',o:'Agadir',d:'Perpignan',
+  cities:{'Madrid':[40.42,-3.70],'Valencia':[39.47,-0.38],'Barcelona':[41.39,2.17],'Murcia':[37.99,-1.13],'Almería':[36.84,-2.46],'Sevilla':[37.39,-5.98],'Algeciras':[36.13,-5.45],'Perpignan':[42.70,2.90],'Lyon':[45.76,4.84],'Tanger':[35.76,-5.83],'Kenitra':[34.26,-6.58],'Casablanca':[33.57,-7.59],'Agadir':[30.43,-9.60],'Marrakech':[31.63,-8.00],'Fès':[34.03,-5.00]},
+  side:['Tanger','Kenitra','Casablanca','Agadir','Marrakech','Fès'],
+  stats:[[535203,'st_ma1'],['35–90 min','st_ma2'],['8–15 %','st_c']]},
+ eu:{a:'Trieste',b:'İstanbul',o:'Bursa',d:'Köln',
+  cities:{'Madrid':[40.42,-3.70],'Barcelona':[41.39,2.17],'Lyon':[45.76,4.84],'Paris':[48.86,2.35],'Milano':[45.46,9.19],'München':[48.14,11.58],'Köln':[50.94,6.96],'Warszawa':[52.23,21.01],'București':[44.43,26.10],'Sofia':[42.70,23.32],'Genova':[44.41,8.93],'Napoli':[40.85,14.27],'İstanbul':[41.01,28.98],'Bursa':[40.19,29.06],'İzmir':[38.42,27.14],'Ankara':[39.93,32.86]},
+  side:['İstanbul','Bursa','İzmir','Ankara'],
+  stats:[['2','st_eu1'],['TIR','st_eu2'],['8–15 %','st_c']]},
+ si:{a:'Villa S. Giovanni',b:'Messina',o:'Vittoria',d:'München',
+  cities:{'Palermo':[38.12,13.36],'Catania':[37.50,15.09],'Messina':[38.19,15.55],'Siracusa':[37.08,15.29],'Vittoria':[36.95,14.53],'Trapani':[38.02,12.51],'Napoli':[40.85,14.27],'Salerno':[40.68,14.77],'Roma':[41.90,12.50],'Bologna':[44.49,11.34],'Verona':[45.44,10.99],'Milano':[45.46,9.19],'Genova':[44.41,8.93],'München':[48.14,11.58],'Lyon':[45.76,4.84],'Paris':[48.86,2.35],'Barcelona':[41.39,2.17]},
+  side:['Palermo','Catania','Messina','Siracusa','Vittoria','Trapani'],
+  stats:[['20 min','st_si1'],['Ro-Ro','st_si2'],['8–15 %','st_c']]},
+ bt:{a:'Klaipėda',b:'Kiel',o:'Kaunas',d:'Berlin',
+  cities:{'Vilnius':[54.69,25.28],'Kaunas':[54.90,23.90],'Klaipėda':[55.70,21.14],'Riga':[56.95,24.11],'Tallinn':[59.44,24.75],'Warszawa':[52.23,21.01],'Berlin':[52.52,13.40],'Hamburg':[53.55,9.99],'Kiel':[54.32,10.14],'Rotterdam':[51.92,4.48],'München':[48.14,11.58],'Karlshamn':[56.17,14.86],'Stockholm':[59.33,18.07],'Helsinki':[60.17,24.94]},
+  side:['Karlshamn','Stockholm','Helsinki'],
+  stats:[['590 km','st_bt1'],['Ro-Pax','st_bt2'],['8–15 %','st_c']]},
+ in:{a:'Barcelona',b:'Rotterdam',o:'Barcelona',d:'Rotterdam',
+  cities:{'Madrid':[40.42,-3.70],'Barcelona':[41.39,2.17],'Lyon':[45.76,4.84],'Paris':[48.86,2.35],'Bruxelles':[50.85,4.35],'Rotterdam':[51.92,4.48],'Köln':[50.94,6.96],'Frankfurt':[50.11,8.68],'München':[48.14,11.58],'Milano':[45.46,9.19],'Wien':[48.21,16.37],'Praha':[50.08,14.44],'Warszawa':[52.23,21.01],'Budapest':[47.50,19.04]},
+  side:[],
+  stats:[['27','st_in1'],['CMR','st_in2'],['8–15 %','st_c']]},
+ uk:{a:'Calais',b:'Dover',o:'Valencia',d:'Birmingham',
+  cities:{'London':[51.51,-0.13],'Birmingham':[52.49,-1.89],'Manchester':[53.48,-2.24],'Leeds':[53.80,-1.55],'Bristol':[51.45,-2.59],'Southampton':[50.90,-1.40],'Dover':[51.13,1.31],'Calais':[50.95,1.86],'Paris':[48.86,2.35],'Bruxelles':[50.85,4.35],'Rotterdam':[51.92,4.48],'Köln':[50.94,6.96],'Madrid':[40.42,-3.70],'Valencia':[39.47,-0.38],'Barcelona':[41.39,2.17],'Milano':[45.46,9.19],'Warszawa':[52.23,21.01]},
+  side:['London','Birmingham','Manchester','Leeds','Bristol','Southampton','Dover'],
+  stats:[['90','st_uk1'],['EORI','st_uk2'],['8–15 %','st_c']]}
+};
+/* type, from, to, trailer, tonnes, goods, date, price, old price */
+const L={
+ ma:[['carga','Agadir','Perpignan',1,22,'g0','2026-12-18',2950],['ret','Perpignan','Tanger',0,null,null,'2026-12-20',1150,1900],['cam','Valencia','Casablanca',2,null,null,'2026-12-19',0],['urg','Kenitra','Barcelona',0,18,'g1','2026-12-16',2600],['carga','Murcia','Tanger',0,20,'g2','2026-12-22',1700],['ret','Lyon','Casablanca',1,null,null,'2026-12-21',1650,2700]],
+ eu:[['carga','Bursa','Köln',0,21,'g3','2026-12-19',3400],['ret','München','İstanbul',0,null,null,'2026-12-20',1500,2600],['cam','Milano','İzmir',1,null,null,'2026-12-18',0],['urg','İstanbul','Warszawa',2,15,'g4','2026-12-16',3100],['carga','Barcelona','Ankara',3,19,'g5','2026-12-23',4200]],
+ si:[['carga','Vittoria','München',1,21,'g0','2026-12-18',3100],['ret','Verona','Palermo',1,null,null,'2026-12-19',1300,2100],['urg','Catania','Bologna',1,18,'g0','2026-12-16',1950],['cam','Napoli','Catania',0,null,null,'2026-12-20',0],['carga','Palermo','Milano',0,20,'g2','2026-12-22',2200],['ret','Paris','Catania',0,null,null,'2026-12-23',1700,2800]],
+ bt:[['carga','Kaunas','Berlin',0,22,'g4','2026-12-18',1650],['ret','Rotterdam','Vilnius',0,null,null,'2026-12-19',1100,1800],['cam','Klaipėda','Kiel',1,null,null,'2026-12-17',0],['urg','Riga','Hamburg',0,16,'g2','2026-12-16',1900],['carga','Tallinn','Warszawa',2,20,'g3','2026-12-21',1250],['ret','Karlshamn','Vilnius',0,null,null,'2026-12-22',900,1500]],
+ in:[['carga','Barcelona','Rotterdam',1,21,'g0','2026-12-18',1900],['ret','München','Madrid',0,null,null,'2026-12-19',1250,2100],['urg','Lyon','Praha',0,14,'g1','2026-12-16',1500],['cam','Milano','Paris',2,null,null,'2026-12-18',0],['carga','Warszawa','Bruxelles',0,22,'g4','2026-12-20',1500],['ret','Wien','Barcelona',1,null,null,'2026-12-21',1300,2200]],
+ uk:[['carga','Valencia','Birmingham',1,21,'g0','2026-12-18',3200],['ret','Manchester','Madrid',0,null,null,'2026-12-19',1600,2700],['urg','Milano','London',0,15,'g1','2026-12-16',2900],['cam','Calais','Leeds',0,null,null,'2026-12-17',0],['carga','Warszawa','Bristol',2,20,'g3','2026-12-21',2600],['ret','Southampton','Barcelona',1,null,null,'2026-12-22',1500,2500]]
+};
+const TABS=['ma','eu','si','bt','in','uk'];
+const TG={carga:['t_load','tag'],ret:['t_ret','tag ret'],cam:['t_truck','tag cam'],urg:['t_urg','tag urg']};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='ma',filt='all',mine=[],lang='';
+try{tab=localStorage.getItem('cor-tab')||'ma';mine=JSON.parse(localStorage.getItem('cor-mine')||'[]');lang=localStorage.getItem('cor-lang')||''}catch(e){}
+try{const q=new URLSearchParams(location.search);if(TABS.includes(q.get('tab')))tab=q.get('tab');if(q.get('lang'))lang=q.get('lang')}catch(e){}
+if(!LANGS.some(l=>l[0]===lang)){const n=(navigator.language||'es').slice(0,2);lang=LANGS.some(l=>l[0]===n)?n:'en'}
+const t=k=>(D[lang]&&D[lang][k])??D.en[k]??D.es[k]??'';
+const loc=()=>lang==='ar'?'ar-MA-u-nu-latn':lang;
+const num=n=>Number(n).toLocaleString(loc());
+const day=iso=>/^\d{4}-\d{2}-\d{2}$/.test(iso)?new Date(iso+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'short'}):iso;
+const arrow=()=>lang==='ar'?' ← ':' → ';
+const km=(a,b)=>{const r=Math.PI/180,[x1,y1]=a,[x2,y2]=b;const d=Math.acos(Math.min(1,Math.sin(x1*r)*Math.sin(x2*r)+Math.cos(x1*r)*Math.cos(x2*r)*Math.cos((y2-y1)*r)))*6371;return Math.round(d*1.25)};
+const mult=[1,1.15,1.05,1.2];
+function price(){
+ const c=C[tab],o=$('#qo').value,d=$('#qd').value;
+ if(o===d){$('#out').textContent=t('q_same');return}
+ const k=km(c.cities[o],c.cities[d]);let extra=0,note='';
+ if(c.side.includes(o)!==c.side.includes(d)){extra={ma:650,eu:450,si:280,bt:350,uk:520}[tab];note=t({ma:'q_ferry',eu:'q_tir',si:'q_si',bt:'q_bt',uk:'q_uk'}[tab])}
+ const p=Math.round((k*1.55+extra)*(+$('#qr').value||1)*(+$('#qu').value)*1.12/10)*10;
+ $('#out').innerHTML=`<div class="small">${esc(o)}${arrow()}${esc(d)} · ${esc(t('q_km').replace('{k}',num(k)))}${esc(note)}</div><b>${num(p)} €</b><div class="small">${esc(t('q_note'))}</div>`;
+}
+function board(){
+ const own=mine.filter(m=>m.tab===tab).map(m=>[m.t,m.o,m.d,m.r,null,null,m.f,+m.p||0,null,1]);
+ const rows=[...own,...L[tab]];
+ $('#chips').innerHTML=[['all','f_all'],['carga','f_load'],['cam','f_truck'],['ret','f_ret'],['urg','f_urg']].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===filt}">${esc(t(n))}</button>`).join('');
+ $('#grid').innerHTML=rows.filter(r=>filt==='all'||r[0]===filt).map(r=>{
+  const tr=typeof r[3]==='number'?t('tr'+r[3]):r[3];
+  const veh=[tr,r[4]?r[4]+' t':(r[0]==='ret'||r[0]==='cam'?t('free'):''),r[5]?t(r[5]):'',r[9]?t('yours'):''].filter(Boolean).join(' · ');
+  return `<article class="card"><span class="${TG[r[0]][1]}">${esc(t(TG[r[0]][0]))}</span><div class="route">${esc(r[1])}${arrow()}${esc(r[2])}</div><dl><dt>${esc(t('d_veh'))}</dt><dd>${esc(veh)}</dd><dt>${esc(t('d_date'))}</dt><dd>${esc(day(r[6]))}</dd></dl><div class="p">${r[7]?num(r[7])+' €':esc(t('onreq'))} ${r[8]?`<s>${num(r[8])} €</s>`:''}</div><button type="button" class="btn alt" data-ok>${esc(t(r[0]==='carga'||r[0]==='urg'?'btn_offer':'btn_int'))}</button></article>`}).join('')||`<p>${esc(t('b_empty'))}</p>`;
+}
+function text(){
+ const c=C[tab];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-tr]').forEach(s=>{const v=s.selectedIndex;s.innerHTML=mult.map((m,i)=>`<option value="${m}">${esc(t('tr'+i))}</option>`).join('');s.selectedIndex=v<0?0:v});
+ $('#lang').setAttribute('aria-label',t('lang'));
+ $('#pp').placeholder=t('p_opt');
+ $('#h1').textContent=t('h1_'+tab);$('#lead').textContent=t('lead_'+tab);
+ const fb=$('#fb');if(D[lang]){fb.style.display='none'}else{fb.style.display='block';fb.textContent=D.en.fallback}
+ $('#stats').innerHTML=c.stats.map(([a,k])=>`<div><b>${esc(typeof a==='number'?num(a):a)}</b>${esc(t(k))}</div>`).join('');
+ price();board();
+}
+function set(tb){
+ tab=tb;filt='all';try{localStorage.setItem('cor-tab',tb)}catch(e){}
+ const c=C[tb],names=Object.keys(c.cities);
+ TABS.forEach(k=>$('#t-'+k).setAttribute('aria-selected',tb===k));
+ $('#eyeb').dataset.i='tab_'+tb;slide(0,true);$('#lbA').textContent=c.a;$('#lbB').textContent=c.b;
+ [['#qo',c.o],['#qd',c.d],['#po',c.d],['#pd',c.o]].forEach(([s,v])=>{const e=$(s);e.innerHTML=names.map(x=>`<option>${esc(x)}</option>`).join('');e.value=v});
+ text();
+}
+let si=0;const NPH=4;
+function slide(i,now){si=(i+NPH)%NPH;const on=document.querySelector('.art img.on'),off=on.id==='hA'?$('#hB'):$('#hA');const src='hero-'+tab+'-'+(si+1)+'.jpg';
+ const go=()=>{off.classList.add('on');on.classList.remove('on')};
+ if(now){on.src=src;}else{off.onload=go;off.src=src;if(off.complete&&off.naturalWidth)go()}
+ $('#dots').innerHTML=Array.from({length:NPH},(_,k)=>`<button type="button" aria-label="${k+1}" aria-current="${k===si}" data-k="${k}"></button>`).join('');
+ const nx=new Image();nx.src='hero-'+tab+'-'+((si+1)%NPH+1)+'.jpg';
+ clearInterval(slide.h);slide.h=setInterval(()=>slide(si+1),60000)}
+$('#dots').onclick=e=>{const b=e.target.closest('[data-k]');if(b)slide(+b.dataset.k)};
+const toast=m=>{const el=$('#toast');el.textContent=m;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)};
+$('#lang').innerHTML=LANGS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+$('#lang').value=lang;
+$('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('cor-lang',lang)}catch(x){}text()};
+TABS.forEach(k=>$('#t-'+k).onclick=()=>set(k));
+$('#quote').onsubmit=e=>{e.preventDefault();price()};
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;board()}};
+$('#grid').onclick=e=>{if(e.target.closest('[data-ok]'))toast(t('toast_ok'))};
+$('#pub').onsubmit=e=>{e.preventDefault();mine.unshift({tab,t:$('#pt').value,o:$('#po').value,d:$('#pd').value,r:$('#pr').selectedIndex,f:$('#pf').value,p:$('#pp').value});try{localStorage.setItem('cor-mine',JSON.stringify(mine))}catch(x){}filt='all';board();toast(t('toast_pub'));document.getElementById('tablon').scrollIntoView()};
+const n=new Date(),p2=x=>String(x).padStart(2,'0');n.setDate(n.getDate()+2);$('#qf').value=`${n.getFullYear()}-${p2(n.getMonth()+1)}-${p2(n.getDate())}`;
+set(tab);
+}
+</script>
+</body>
+</html>
