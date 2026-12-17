@@ -185,8 +185,8 @@ footer b{color:#fff}
     </div>
     <form class="quote" id="quote">
       <h3 data-i="q_title"></h3>
-      <label><span data-i="q_from"></span><span class="cc2"><select id="qo_c" class="ccsel"></select><select id="qo"></select></span></label>
-      <label><span data-i="q_to"></span><span class="cc2"><select id="qd_c" class="ccsel"></select><select id="qd"></select></span></label>
+      <label><span data-i="q_from"></span><span class="cc2"><select id="qo_c" class="ccsel"></select><input id="qo" list="dl-qo" autocomplete="off" spellcheck="false"><datalist id="dl-qo"></datalist></span></label>
+      <label><span data-i="q_to"></span><span class="cc2"><select id="qd_c" class="ccsel"></select><input id="qd" list="dl-qd" autocomplete="off" spellcheck="false"><datalist id="dl-qd"></datalist></span></label>
       <label><span data-i="q_date"></span><input id="qf" type="date"></label>
       <details class="more"><summary id="moresum"></summary>
         <div class="g">
@@ -263,8 +263,8 @@ footer b{color:#fff}
       <h3 class="full" data-i="p_title"></h3>
       <label><span data-i="p_type"></span><select id="pt"><option value="cam" data-i="t_truck"></option><option value="ret" data-i="t_ret"></option></select></label>
       <label><span data-i="q_trailer"></span><select id="pr" data-tr></select></label>
-      <label class="full"><span data-i="p_from"></span><span class="cc2"><select id="po_c" class="ccsel"></select><select id="po"></select></span></label>
-      <label class="full"><span data-i="p_to"></span><span class="cc2"><select id="pd_c" class="ccsel"></select><select id="pd"></select></span></label>
+      <label class="full"><span data-i="p_from"></span><span class="cc2"><select id="po_c" class="ccsel"></select><input id="po" list="dl-po" autocomplete="off" spellcheck="false"><datalist id="dl-po"></datalist></span></label>
+      <label class="full"><span data-i="p_to"></span><span class="cc2"><select id="pd_c" class="ccsel"></select><input id="pd" list="dl-pd" autocomplete="off" spellcheck="false"><datalist id="dl-pd"></datalist></span></label>
       <label><span data-i="p_free"></span><input id="pf" type="date" required></label>
       <label><span data-i="p_price"></span><input id="pp" type="number" min="0"></label>
       <button class="btn full" type="submit" data-i="p_btn"></button>
@@ -282,6 +282,7 @@ footer b{color:#fff}
 </footer>
 <div id="toast" role="status"></div>
 
+<script src="cities.js"></script>
 <script src="i18n.js"></script>
 <script>
 {
@@ -316,6 +317,11 @@ const C={
   side:[],
   stats:[['25+','st_ct1'],["20'/40'",'st_ct2'],['8–15 %','st_c']]}
 };
+{const R=Math.PI/180,dk=(a,b)=>Math.acos(Math.min(1,Math.sin(a[0]*R)*Math.sin(b[0]*R)+Math.cos(a[0]*R)*Math.cos(b[0]*R)*Math.cos((b[1]-a[1])*R)))*6371,X=window.CITIES||{};
+ for(const k in C){const c=C[k];if(!c.cities)continue;c.sideC=new Set(c.side.map(n=>c.cities[n]&&c.cities[n][2]).filter(Boolean));
+  const ccs=new Set(Object.values(c.cities).map(v=>v[2]));
+  for(const cc of ccs){const ex=cc==='IT'&&!ccs.has('SIC')?(X.IT||[]).concat(X.SIC||[]):(X[cc]||[]);const have=Object.values(c.cities).filter(v=>v[2]===cc);
+   for(const [n,la,lo] of ex){if(c.cities[n]||have.some(v=>dk(v,[la,lo])<6))continue;c.cities[n]=[la,lo,cc]}}}}
 /* type, from, to, trailer, tonnes, goods, date, price, old price */
 const L={
  ma:[['carga','Agadir','Perpignan',1,22,'g0','2026-12-18',2950],['ret','Perpignan','Tanger',0,null,null,'2026-12-20',1150,1900],['cam','Valencia','Casablanca',2,null,null,'2026-12-19',0],['urg','Kenitra','Barcelona',0,18,'g1','2026-12-16',2600],['carga','Murcia','Tanger',0,20,'g2','2026-12-22',1700],['ret','Lyon','Casablanca',1,null,null,'2026-12-21',1650,2700],['carga','Kenitra','Valencia',4,14,'g6','2026-12-19',2300],['ret','Madrid','Casablanca',4,null,null,'2026-12-21',1250,2000]],
@@ -345,10 +351,10 @@ const arrow=()=>lang==='ar'?' ← ':' → ';
 const km=(a,b)=>{const r=Math.PI/180,[x1,y1]=a,[x2,y2]=b;const d=Math.acos(Math.min(1,Math.sin(x1*r)*Math.sin(x2*r)+Math.cos(x1*r)*Math.cos(x2*r)*Math.cos((y2-y1)*r)))*6371;return Math.round(d*1.25)};
 const mult=[1,1.15,1.05,1.2,1.1,0.85,1,1.05,1.25];
 function price(){
- const c=C[tab],o=$('#qo').value,d=$('#qd').value;
+ const c=C[tab],o=$('#qo').value,d=$('#qd').value;if(!c.cities[o]||!c.cities[d])return;
  if(o===d){$('#out').textContent=t('q_same');$('#rl').innerHTML='';return}
  const k=km(c.cities[o],c.cities[d]);let extra=0,note='',cross=false;
- if(c.side.includes(o)!==c.side.includes(d)){cross=true;extra={ma:650,eu:450,si:280,bt:350,uk:520}[tab];note=t({ma:'q_ferry',eu:'q_tir',si:'q_si',bt:'q_bt',uk:'q_uk'}[tab])}
+ if(c.sideC.has(c.cities[o][2])!==c.sideC.has(c.cities[d][2])){cross=true;extra={ma:650,eu:450,si:280,bt:350,uk:520}[tab];note=t({ma:'q_ferry',eu:'q_tir',si:'q_si',bt:'q_bt',uk:'q_uk'}[tab])}
  if(tab==='ct'){extra=180;note=t('q_ct')}
  let p=Math.round((k*1.55+extra)*(+$('#qr').value||1)*(+$('#qu').value)*1.12/10)*10;if(tab==='ct')p=Math.max(p,350);
  $('#out').innerHTML=`<div class="row"><span class="small">${esc(t('q_km').replace('{k}',num(k)))}${esc(note)}</span><b>${num(p)} €</b></div><div class="small">${esc(t('q_note'))}</div>`;
@@ -383,7 +389,7 @@ function text(){
  const TRS=tab==='ct'?[5,6,7,8]:[0,1,2,3,4];document.querySelectorAll('[data-tr]').forEach(s=>{const v=s.selectedIndex;s.innerHTML=TRS.map(i=>`<option value="${mult[i]}" data-k="${i}">${esc(t('tr'+i))}</option>`).join('');s.selectedIndex=v<0||v>=TRS.length?0:v});
  document.querySelectorAll('[data-trc]').forEach(s=>{const v=s.selectedIndex;s.innerHTML=[5,6,7,8].map(i=>`<option>${esc(t('tr'+i))}</option>`).join('');s.selectedIndex=v<0?0:v});
  cboard();
- ['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);if(!e||!e.options.length)return;fillC(q,c,e.value)});
+ ['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);if(!e||!e.value)return;fillC(q,c,e.value)});
  $('#lang').setAttribute('aria-label',t('lang'));$('#moresum').textContent=[t('q_trailer'),t('q_weight'),t('q_urg')].join(', ');
  [['#qo','q_from'],['#qd','q_to'],['#po','p_from'],['#pd','p_to']].forEach(([q,k])=>{$(q+'_c').setAttribute('aria-label',t(k));$(q).setAttribute('aria-label',t(k))});$('#tabs').setAttribute('aria-label',t('ft_corr'));
  $('#pp').placeholder=t('p_opt');
@@ -395,7 +401,7 @@ function text(){
 function cname(k){if(k==='SIC')return t('tab_si');try{return new Intl.DisplayNames([lang],{type:'region'}).of(k)}catch(e){return k}}
 function fillC(id,c,val){const e=$(id),ce=$(id+'_c');if(!c.cities[val])val=Object.keys(c.cities)[0];const cc=c.cities[val][2];const ks=[];for(const v of Object.values(c.cities))if(!ks.includes(v[2]))ks.push(v[2]);
  ce.innerHTML=ks.map(k=>`<option value="${k}">${esc(cname(k))}</option>`).join('');ce.value=cc;
- e.innerHTML=Object.keys(c.cities).filter(n=>c.cities[n][2]===cc).sort((a,b)=>a.localeCompare(b,lang)).map(x=>`<option>${esc(x)}</option>`).join('');e.value=val}
+ $('#dl-'+id.slice(1)).innerHTML=Object.keys(c.cities).filter(n=>c.cities[n][2]===cc).sort((a,b)=>a.localeCompare(b,lang)).map(x=>`<option value="${esc(x)}"></option>`).join('');e.value=val}
 function opts(c){const g={},o=[];for(const [n,v] of Object.entries(c.cities)){const k=v[2]||'';if(!g[k]){g[k]=[];o.push(k)}g[k].push(n)}
  let dn=null;try{dn=new Intl.DisplayNames([lang==='ar'?'ar':lang],{type:'region'})}catch(e){}
  const lab=k=>k==='SIC'?t('tab_si'):(dn?dn.of(k):k);
@@ -422,6 +428,7 @@ $('#lang').value=lang;
 $('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('cor-lang',lang)}catch(x){}text()};
 TABS.forEach(k=>$('#t-'+k).onclick=()=>set(k));
 ['#qo','#qd','#po','#pd'].forEach(q=>{$(q+'_c').onchange=e=>{const c=C[tab],k=e.target.value;const first=Object.keys(c.cities).filter(n=>c.cities[n][2]===k).sort((a,b)=>a.localeCompare(b,lang))[0];fillC(q,c,first);if(q[1]==='q')price()};if(q[1]==='q')$(q).onchange=()=>price()});
+['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);e.onfocus=()=>e.select();e.onchange=()=>{const c=C[tab],v=e.value.trim().toLowerCase();const m=Object.keys(c.cities).find(n=>n.toLowerCase()===v)||(v.length>2&&Object.keys(c.cities).find(n=>n.toLowerCase().startsWith(v)));if(m)fillC(q,c,m);if(q[1]==='q')price()}});
 $('#quote').onsubmit=e=>{e.preventDefault();price()};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;board()}};
 $('#spol').innerHTML=$('#spod').innerHTML=PORTS.map(x=>x==='—'?'<option disabled>──────</option>':`<option>${esc(x)}</option>`).join('');$('#spol').value='Valencia';$('#spod').value='Shanghai';
