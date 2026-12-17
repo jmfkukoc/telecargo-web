@@ -428,7 +428,7 @@ $('#lang').value=lang;
 $('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('cor-lang',lang)}catch(x){}text()};
 TABS.forEach(k=>$('#t-'+k).onclick=()=>set(k));
 ['#qo','#qd','#po','#pd'].forEach(q=>{$(q+'_c').onchange=e=>{const c=C[tab],k=e.target.value;const first=Object.keys(c.cities).filter(n=>c.cities[n][2]===k).sort((a,b)=>a.localeCompare(b,lang))[0];fillC(q,c,first);if(q[1]==='q')price()};if(q[1]==='q')$(q).onchange=()=>price()});
-['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);e.onfocus=()=>e.select();e.onchange=()=>{const c=C[tab],v=e.value.trim().toLowerCase();const m=Object.keys(c.cities).find(n=>n.toLowerCase()===v)||(v.length>2&&Object.keys(c.cities).find(n=>n.toLowerCase().startsWith(v)));if(m)fillC(q,c,m);if(q[1]==='q')price()}});
+['#qo','#qd','#po','#pd'].forEach(q=>{const e=$(q);e.onfocus=()=>{e.dataset.prev=e.value;e.placeholder=e.value;e.value=''};e.onblur=()=>{if(!e.value.trim()&&e.dataset.prev)e.value=e.dataset.prev;e.placeholder=''};e.onchange=()=>{const c=C[tab],v=e.value.trim().toLowerCase();if(!v)return;const m=Object.keys(c.cities).find(n=>n.toLowerCase()===v)||(v.length>1&&Object.keys(c.cities).find(n=>n.toLowerCase().startsWith(v)));if(m)fillC(q,c,m);else e.value=e.dataset.prev||'';if(q[1]==='q')price()}});
 $('#quote').onsubmit=e=>{e.preventDefault();price()};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b){filt=b.dataset.f;board()}};
 $('#spol').innerHTML=$('#spod').innerHTML=PORTS.map(x=>x==='—'?'<option disabled>──────</option>':`<option>${esc(x)}</option>`).join('');$('#spol').value='Valencia';$('#spod').value='Shanghai';
